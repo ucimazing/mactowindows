@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Flash Transfer - High-speed cross-platform file sharing over your local network. Transfer between Android, Windows, macOS, and iPhone at 1Gbps+.">
+    <title>⚡ Flash Transfer - High Speed File Sharing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Animated background -->
+        <div class="bg-effects">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="grid-overlay"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header" id="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <h1>Flash Transfer</h1>
+                </div>
+                <span class="header-badge">LAN • Encrypted • Fast</span>
+            </div>
+            <div class="header-right">
+                <div class="connection-status" id="connection-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+                <button class="btn btn-icon" id="qr-btn" title="Show QR Code">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><line x1="20" y1="14" x2="20" y2="20"/><line x1="14" y1="20" x2="20" y2="20"/></svg>
+                </button>
+                <button class="btn btn-icon" id="devices-btn" title="Connected Devices">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <span class="badge" id="device-count">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Upload Zone -->
+            <section class="upload-section" id="upload-section">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="drop-zone-content">
+                        <div class="drop-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <h2>Drop files here</h2>
+                        <p>or click to browse • supports any file type</p>
+                        <div class="drop-zone-actions">
+                            <button class="btn btn-primary" id="select-files-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                                Select Files
+                            </button>
+                            <button class="btn btn-secondary" id="select-folder-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                                Select Folder
+                            </button>
+                        </div>
+                    </div>
+                    <div class="drop-zone-hover">
+                        <div class="drop-zone-hover-icon">📥</div>
+                        <h2>Release to upload</h2>
+                    </div>
+                </div>
+                <input type="file" id="file-input" multiple hidden>
+                <input type="file" id="folder-input" webkitdirectory hidden>
+
+                <!-- Upload Progress -->
+                <div class="upload-progress-container" id="upload-progress" style="display:none">
+                    <div class="upload-progress-header">
+                        <h3>Uploading</h3>
+                        <span class="upload-speed" id="upload-speed">--</span>
+                    </div>
+                    <div class="progress-bar-track">
+                        <div class="progress-bar-fill" id="upload-progress-bar"></div>
+                    </div>
+                    <div class="upload-progress-info">
+                        <span id="upload-progress-text">0%</span>
+                        <span id="upload-progress-size">0 B / 0 B</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Files Section -->
+            <section class="files-section" id="files-section">
+                <div class="section-header">
+                    <h2>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Shared Files
+                    </h2>
+                    <span class="file-count" id="file-count">0 files</span>
+                </div>
+                <div class="files-grid" id="files-grid">
+                    <div class="empty-state" id="empty-state">
+                        <div class="empty-icon">📂</div>
+                        <h3>No files shared yet</h3>
+                        <p>Drop files above or click "Select Files" to start sharing</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- QR Modal -->
+        <div class="modal" id="qr-modal">
+            <div class="modal-overlay" data-close-modal></div>
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h2>📱 Connect Mobile Device</h2>
+                    <button class="btn btn-icon modal-close" data-close-modal>✕</button>
+                </div>
+                <div class="modal-body">
+                    <p>Scan this QR code with your phone camera to instantly connect</p>
+                    <div class="qr-code" id="qr-code"></div>
+                    <div class="connection-url" id="connection-url"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Devices Panel -->
+        <div class="slide-panel" id="devices-panel">
+            <div class="panel-header">
+                <h2>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    Connected Devices
+                </h2>
+                <button class="btn btn-icon" id="close-devices-panel">✕</button>
+            </div>
+            <div class="panel-body">
+                <div class="devices-list" id="devices-list">
+                    <div class="empty-state small">
+                        <p>No other devices connected</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toast-container"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

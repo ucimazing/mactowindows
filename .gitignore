@@ -1,0 +1,5 @@
+/transfers/
+.DS_Store
+flash-transfer
+*.exe
+*.log
